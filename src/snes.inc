@@ -410,14 +410,22 @@ DMALENHI    := $4306
 ;HDMALINE    := $430A
 
 ; composite values for use with 16-bit writes to DMAMODE
-DMAMODE_PPULOFILL = (<PPUDATA << 8)       | DMA_LINEAR | DMA_CONST
-DMAMODE_PPUHIFILL = (<(PPUDATA + 1) << 8) | DMA_LINEAR | DMA_CONST
-DMAMODE_PPUFILL   = (<PPUDATA << 8)       | DMA_01     | DMA_CONST
 DMAMODE_PPULODATA = (<PPUDATA << 8)       | DMA_LINEAR | DMA_FORWARD
 DMAMODE_PPUHIDATA = (<(PPUDATA + 1) << 8) | DMA_LINEAR | DMA_FORWARD
 DMAMODE_PPUDATA   = (<PPUDATA << 8)       | DMA_01     | DMA_FORWARD
 DMAMODE_CGDATA    = (<CGDATA << 8)        | DMA_00     | DMA_FORWARD
 DMAMODE_OAMDATA   = (<OAMDATA << 8)       | DMA_00     | DMA_FORWARD
+
+; To fill VRAM with 16-bit words whose low and high bytes differ,
+; perform separate DMA fills to the low and high planes.
+DMAMODE_PPUFILL   = (<PPUDATA << 8)       | DMA_01     | DMA_CONST
+DMAMODE_PPULOFILL = (<PPUDATA << 8)       | DMA_LINEAR | DMA_CONST
+DMAMODE_PPUHIFILL = (<(PPUDATA + 1) << 8) | DMA_LINEAR | DMA_CONST
+
+; DMA cannot copy from WRAM to WRAM.
+; The source for a DMA copy to WMDATA must be the cartridge.
+DMAMODE_WMDATA    = (<WMDATA << 8)        | DMA_LINEAR | DMA_FORWARD
+DMAMODE_WMFILL    = (<WMDATA << 8)        | DMA_LINEAR | DMA_CONST
 
 ; FULLSNES NAMES ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;
